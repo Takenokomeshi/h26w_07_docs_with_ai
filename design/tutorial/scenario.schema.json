@@ -12,7 +12,8 @@
     "thresholds",
     "dialOverride",
     "buttons",
-    "steps"
+    "steps",
+    "assistance"
   ],
   "properties": {
     "version": {
@@ -84,7 +85,8 @@
       "additionalProperties": false,
       "required": [
         "power_wheel",
-        "wheel_hint"
+        "wheel_hint",
+        "help_wheel"
       ],
       "properties": {
         "power_wheel": {
@@ -92,6 +94,9 @@
         },
         "wheel_hint": {
           "const": "dial_hint"
+        },
+        "help_wheel": {
+          "const": "help_dial"
         }
       }
     },
@@ -125,8 +130,8 @@
     },
     "steps": {
       "type": "array",
-      "minItems": 13,
-      "maxItems": 13,
+      "minItems": 15,
+      "maxItems": 15,
       "uniqueItems": true,
       "items": false,
       "prefixItems": [
@@ -273,7 +278,7 @@
             },
             "action": {
               "const": {
-                "condition": "completed",
+                "condition": "secondStepHalf",
                 "hint": "steam_hint",
                 "controls": [
                   "pot",
@@ -296,28 +301,6 @@
             },
             "action": {
               "const": {
-                "condition": "delivered",
-                "hint": "deliver_hint",
-                "controls": [
-                  "pot",
-                  "interact"
-                ],
-                "good": "delivery"
-              }
-            }
-          },
-          "required": [
-            "action"
-          ]
-        },
-        {
-          "$ref": "#/$defs/step",
-          "properties": {
-            "id": {
-              "const": "S11"
-            },
-            "action": {
-              "const": {
                 "condition": "burned",
                 "hint": "bug_hint",
                 "controls": [
@@ -337,7 +320,7 @@
           "$ref": "#/$defs/step",
           "properties": {
             "id": {
-              "const": "S12"
+              "const": "S11"
             },
             "action": {
               "const": {
@@ -360,12 +343,97 @@
           "$ref": "#/$defs/step",
           "properties": {
             "id": {
+              "const": "S12"
+            },
+            "action": {
+              "const": {
+                "condition": "oilAvoided",
+                "hint": "oil_hint",
+                "controls": [
+                  "fire"
+                ],
+                "good": "impactPoint",
+                "retry": "oil_retry"
+              }
+            }
+          },
+          "required": [
+            "action"
+          ]
+        },
+        {
+          "$ref": "#/$defs/step",
+          "properties": {
+            "id": {
               "const": "S13"
+            },
+            "action": {
+              "const": {
+                "condition": "completed",
+                "hint": "resume_hint",
+                "controls": [
+                  "pot",
+                  "fire",
+                  "power"
+                ],
+                "good": "pot"
+              }
+            }
+          },
+          "required": [
+            "action"
+          ]
+        },
+        {
+          "$ref": "#/$defs/step",
+          "properties": {
+            "id": {
+              "const": "S14"
+            },
+            "action": {
+              "const": {
+                "condition": "delivered",
+                "hint": "deliver_hint",
+                "controls": [
+                  "pot",
+                  "interact"
+                ],
+                "good": "delivery"
+              }
+            }
+          },
+          "required": [
+            "action"
+          ]
+        },
+        {
+          "$ref": "#/$defs/step",
+          "properties": {
+            "id": {
+              "const": "S15"
             },
             "action": false
           }
         }
       ]
+    },
+    "assistance": {
+      "const": {
+        "ringTicks": 600,
+        "captionTicks": 1200,
+        "repeatTicks": 1800,
+        "captions": {
+          "potStill": "help_pot",
+          "wrongPort": "help_port",
+          "held": "help_press",
+          "lowPower": "help_low",
+          "tooFar": "help_far",
+          "highPower": "help_wheel",
+          "bug": "help_bug",
+          "ice": "help_ice",
+          "oil": "help_oil"
+        }
+      }
     }
   },
   "$defs": {
@@ -404,7 +472,22 @@
         "back",
         "next",
         "practice",
-        "error"
+        "error",
+        "oil",
+        "oil_hint",
+        "oil_retry",
+        "resume",
+        "resume_hint",
+        "help_pot",
+        "help_port",
+        "help_press",
+        "help_low",
+        "help_far",
+        "help_wheel",
+        "help_dial",
+        "help_bug",
+        "help_ice",
+        "help_oil"
       ]
     },
     "step": {
@@ -431,7 +514,9 @@
             "S10",
             "S11",
             "S12",
-            "S13"
+            "S13",
+            "S14",
+            "S15"
           ]
         },
         "pages": {
@@ -480,10 +565,12 @@
                 "powerChanged",
                 "pickedUp",
                 "stepAdvanced",
-                "completed",
-                "delivered",
+                "secondStepHalf",
                 "burned",
-                "avoided"
+                "avoided",
+                "oilAvoided",
+                "completed",
+                "delivered"
               ]
             },
             "hint": {

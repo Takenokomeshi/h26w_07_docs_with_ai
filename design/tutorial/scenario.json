@@ -15,7 +15,8 @@
   },
   "dialOverride": {
     "power_wheel": "power_dial",
-    "wheel_hint": "dial_hint"
+    "wheel_hint": "dial_hint",
+    "help_wheel": "help_dial"
   },
   "buttons": {
     "play": "play",
@@ -159,7 +160,7 @@
         "thermometer"
       ],
       "action": {
-        "condition": "completed",
+        "condition": "secondStepHalf",
         "hint": "steam_hint",
         "controls": [
           "pot",
@@ -171,25 +172,6 @@
     },
     {
       "id": "S10",
-      "pages": [
-        "deliver"
-      ],
-      "focus": [
-        "pot",
-        "delivery"
-      ],
-      "action": {
-        "condition": "delivered",
-        "hint": "deliver_hint",
-        "controls": [
-          "pot",
-          "interact"
-        ],
-        "good": "delivery"
-      }
-    },
-    {
-      "id": "S11",
       "pages": [
         "bug"
       ],
@@ -209,7 +191,7 @@
       }
     },
     {
-      "id": "S12",
+      "id": "S11",
       "pages": [
         "ice"
       ],
@@ -229,7 +211,64 @@
       }
     },
     {
+      "id": "S12",
+      "pages": [
+        "oil"
+      ],
+      "focus": [
+        "fire"
+      ],
+      "action": {
+        "condition": "oilAvoided",
+        "hint": "oil_hint",
+        "controls": [
+          "fire"
+        ],
+        "good": "impactPoint",
+        "retry": "oil_retry"
+      }
+    },
+    {
       "id": "S13",
+      "pages": [
+        "resume"
+      ],
+      "focus": [
+        "recipe",
+        "thermometer"
+      ],
+      "action": {
+        "condition": "completed",
+        "hint": "resume_hint",
+        "controls": [
+          "pot",
+          "fire",
+          "power"
+        ],
+        "good": "pot"
+      }
+    },
+    {
+      "id": "S14",
+      "pages": [
+        "deliver"
+      ],
+      "focus": [
+        "pot",
+        "delivery"
+      ],
+      "action": {
+        "condition": "delivered",
+        "hint": "deliver_hint",
+        "controls": [
+          "pot",
+          "interact"
+        ],
+        "good": "delivery"
+      }
+    },
+    {
+      "id": "S15",
       "pages": [
         "finish"
       ],
@@ -237,5 +276,21 @@
         "none"
       ]
     }
-  ]
+  ],
+  "assistance": {
+    "ringTicks": 600,
+    "captionTicks": 1200,
+    "repeatTicks": 1800,
+    "captions": {
+      "potStill": "help_pot",
+      "wrongPort": "help_port",
+      "held": "help_press",
+      "lowPower": "help_low",
+      "tooFar": "help_far",
+      "highPower": "help_wheel",
+      "bug": "help_bug",
+      "ice": "help_ice",
+      "oil": "help_oil"
+    }
+  }
 }

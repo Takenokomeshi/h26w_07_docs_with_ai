@@ -35,7 +35,22 @@
     "back",
     "next",
     "practice",
-    "error"
+    "error",
+    "oil",
+    "oil_hint",
+    "oil_retry",
+    "resume",
+    "resume_hint",
+    "help_pot",
+    "help_port",
+    "help_press",
+    "help_low",
+    "help_far",
+    "help_wheel",
+    "help_dial",
+    "help_bug",
+    "help_ice",
+    "help_oil"
   ],
   "propertyNames": {
     "enum": [
@@ -71,7 +86,22 @@
       "back",
       "next",
       "practice",
-      "error"
+      "error",
+      "oil",
+      "oil_hint",
+      "oil_retry",
+      "resume",
+      "resume_hint",
+      "help_pot",
+      "help_port",
+      "help_press",
+      "help_low",
+      "help_far",
+      "help_wheel",
+      "help_dial",
+      "help_bug",
+      "help_ice",
+      "help_oil"
     ]
   },
   "additionalProperties": {
