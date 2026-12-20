@@ -344,6 +344,9 @@
             "id": {
               "const": "S10"
             },
+            "pages": {
+              "const": ["pause", "bug"]
+            },
             "action": {
               "const": {
                 "condition": "burned",
@@ -431,6 +434,9 @@
           "properties": {
             "id": {
               "const": "S13"
+            },
+            "pages": {
+              "const": ["recap", "resume"]
             },
             "action": {
               "const": {
