@@ -2,7 +2,7 @@
 
 [設計](README.md) ｜ [検証項目 V01〜V08](contracts.md)
 
-T00 は設計・分割のみ。T01 以降の実装開始と担当割り当ては保留。T番号は計画の識別子。[T00](https://github.com/traP-jp/h26w_07/issues/323) から T11 まで登録済み。実装リポジトリの公式 Dependencies を進行の正とする。各行の先行は直接の依存だけを示す。#217の観察結果は参考資料で、#219の展示版出荷を妨げない。
+T00 は設計・分割のみ。[v1.1 採用の決定](https://github.com/traP-jp/h26w_07/issues/323#issuecomment-7878638840) に従い、kaomojikun5 が [#361](https://github.com/traP-jp/h26w_07/pull/361) で T01〜T11 をまとめて扱い、各 Issue は完了条件を確認してから閉じる。[暫定正本の訂正記録](https://github.com/traP-jp/h26w_07/issues/323#issuecomment-7878680803) と承認後の同期先は区別する。T番号は計画の識別子。[T00](https://github.com/traP-jp/h26w_07/issues/323) から T11 まで登録済み。実装リポジトリの公式 Dependencies を進行の正とする。各行の先行は直接の依存だけを示す。#217の観察結果は参考資料で、#219の展示版出荷を妨げない。
 
 | ID | 領域 | 直接の先行 | 完了条件 |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 [セリフを直す](lines.ja.json) ｜ [進行表](scenario.json) ｜ [契約と試験](contracts.md) ｜ [分担と依存関係](issues.md)
 
-[引継ぎ PR #47 の6課題](https://github.com/fken57/h26w_07_docs_with_ai/blob/20a898b057be9695bab5917241c8bd413fc9e37b/handoff/TUTORIAL.md) を、二人が交代で操作を覚え、一緒に料理を完成させる流れにした。v1.1 用の設計。v1.0 の展示版・配布条件には影響しない。実装着手は別途判断する。
+[引継ぎ PR #47 の6課題](https://github.com/fken57/h26w_07_docs_with_ai/blob/20a898b057be9695bab5917241c8bd413fc9e37b/handoff/TUTORIAL.md) を、二人が交代で操作を覚え、一緒に料理を完成させる流れにした。v1.1 用の設計。v1.0 の展示版・配布条件には影響しない。[T00 の決定](https://github.com/traP-jp/h26w_07/issues/323#issuecomment-7878638840) に従い、実装と試験は [#361](https://github.com/traP-jp/h26w_07/pull/361) に集約する。
 
 ## セリフ担当の方へ
 
